@@ -43,6 +43,10 @@ Playwright tests in TypeScript: `npm install`, then `npm test`. Playwright wipes
 
 60 tests, with axe scans of every page in light and dark mode. In v4 they found that the grey secondary text on the home and case pages had a contrast of 4.19:1, under the 4.5:1 of WCAG AA; fixed, and the axe scans now guard it.
 
+## What changed in v6 (30 Nov 2026): mobile polish
+
+Header nav links are 44px tall tap targets on every page (were about 38px).
+
 ## What changed in v5 (23 Nov 2026)
 
 A polish release; each change has a regression test.
