@@ -11,6 +11,22 @@ Company claims, tested against the evidence. Each entry is one specific public c
 - `submit.html` lets anyone suggest a claim. The Worker (`src/worker.js`) stores submissions privately in a Cloudflare D1 database (`schema.sql`). Nothing is published automatically: every case is reviewed by hand first.
 - `help.html` explains how to read, search and filter the records.
 
+## Structure
+
+```
+index.html, case.html, submit.html, help.html   Static pages
+cases/                 Published cases as JSON (cases/index.json is the index)
+src/worker.js          Cloudflare Worker: submit endpoint, serves the static files
+schema.sql             D1 table for submissions
+tests/api/, tests/ui/  Playwright tests
+```
+
+## Why it is built this way
+
+- **Cases as JSON files, not a database:** published cases change rarely and are reviewed by hand, so plain files are simple, versioned in Git and served as fast static assets.
+- **A database only for submissions:** suggestions from visitors are the only thing written at runtime. They go to a private D1 table and never appear on the site until reviewed, so nobody can publish a claim about a company directly.
+- **One small Worker:** the API has a single job (accept a submission safely), which keeps the attack surface small and easy to test.
+
 ## Run locally
 
 ```bash
