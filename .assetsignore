@@ -13,3 +13,5 @@ playwright.config.ts
 test-results
 playwright-report
 .gitignore
+
+.github
