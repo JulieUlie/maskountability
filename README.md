@@ -36,6 +36,8 @@ npx wrangler dev
 
 ## Tests
 
+GitHub Actions (`.github/workflows/tests.yml`) runs the whole suite on every push, against a local copy of the app.
+
 Playwright tests in TypeScript: `npm install`, then `npm test`. Playwright wipes a local state folder, creates the table from `schema.sql` in a local D1 and starts `wrangler dev`, so the tests never touch the real review queue. What got stored is checked by reading the local SQLite file read-only.
 
 - `tests/api/`: the submit endpoint. What is stored (status "new", trimmed, control characters stripped, long fields cut), the 422 rules, the honeypot (looks accepted, stores nothing), malformed requests (405, 415, 400, 413), and that private files (`schema.sql`, `src/`, the tests) are never served.
