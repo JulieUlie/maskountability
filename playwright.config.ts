@@ -24,6 +24,8 @@ export default defineConfig({
     { name: 'api', testDir: './tests/api' },
     { name: 'chromium', testDir: './tests/ui', use: { ...devices['Desktop Chrome'] } },
     { name: 'mobile', testDir: './tests/ui', grep: /@mobile/, use: { ...devices['Pixel 7'] } },
+    // Screen formats: the most used phones, tablets and desktop screens (tests/formats/formats.ts), in Chromium.
+    { name: 'formats', testDir: './tests/formats' },
   ],
   webServer: {
     command:
