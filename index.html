@@ -21,79 +21,7 @@
 <meta name="twitter:title" content="Company claims, checked against the evidence">
 <meta name="twitter:description" content="Each entry is one specific public claim by a company, with the evidence reviewed and the verdict.">
 <meta name="twitter:image" content="https://maskountability.julietous.workers.dev/og-20261226b.jpg">
-<style>
-:root {
-  color-scheme: light;
-  --bg: #e4e2d9; --fg: #1d1d1b; --muted: #5f5f58; --card: #f2f1ec; --line: #cbc9bf; --accent: #3b4a6b;
-  --ok: #2d6a3e; --ok-bg: #e7f2ea; --no: #9a2b2b; --no-bg: #f6e6e6; --unk: #6b5a14; --unk-bg: #f3efd9;
-  --radius: 12px; --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 12px rgba(0,0,0,.04);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #262624; --fg: #ecebe6; --muted: #a3a29a; --card: #33332f; --line: #4d4d47; --accent: #9fb0d6;
-    --ok: #86cc96; --ok-bg: #1f2e23; --no: #e59494; --no-bg: #322222; --unk: #dcc87a; --unk-bg: #2f2b19;
-    --shadow: none;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #262624; --fg: #ecebe6; --muted: #a3a29a; --card: #33332f; --line: #4d4d47; --accent: #9fb0d6;
-  --ok: #86cc96; --ok-bg: #1f2e23; --no: #e59494; --no-bg: #322222; --unk: #dcc87a; --unk-bg: #2f2b19;
-  --shadow: none;
-}
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-wrap: anywhere; }
-/* Same header on every page: brand left, the three pages right; it wraps under the brand on phones. */
-header.site { border-bottom: 1px solid var(--line); background: var(--card); }
-header.site .inner { max-width: 880px; margin: 0 auto; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 24px; }
-header.site .brand { font-weight: 700; letter-spacing: .02em; color: var(--fg); text-decoration: none; padding: 6px 0; display: inline-flex; align-items: center; min-height: 44px; }
-header.site nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
-header.site nav a { color: var(--accent); font-weight: 600; text-decoration: none; padding: 6px 0; display: inline-flex; align-items: center; min-height: 44px; }
-header.site a:hover { text-decoration: underline; }
-header.site nav a[aria-current="page"] { color: var(--fg); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
-main { max-width: 880px; margin: 0 auto; padding: 32px 16px 56px; }
-h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.2; margin: 0 0 8px; }
-p.lede { color: var(--muted); margin: 0 0 28px; max-width: 62ch; }
-.controls { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-bottom: 24px; }
-.controls input, .controls select {
-  font: inherit; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px;
-  background: var(--card); color: var(--fg); min-width: 0; box-shadow: var(--shadow);
-}
-.controls input:focus, .controls select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-.count { color: var(--muted); font-size: .9rem; margin: 0 0 12px; }
-.grid { display: grid; gap: 14px; }
-.case {
-  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
-  transition: border-color .15s ease, transform .15s ease;
-}
-.case:hover, .case:focus-within { border-color: var(--accent); transform: translateY(-1px); }
-.case a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius); }
-@media (prefers-reduced-motion: reduce) { .case, .case:hover, .case:focus-within { transition: none; transform: none; } }
-.case a { display: block; padding: 18px 20px; color: inherit; text-decoration: none; }
-.case h2 { font-size: 1.1rem; margin: 0 0 6px; }
-.claim { color: var(--fg); margin: 0 0 12px; }
-.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--muted); font-size: .88rem; }
-.pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-weight: 600; font-size: .82rem; }
-.pill.supported { color: var(--ok); background: var(--ok-bg); }
-.pill.not_supported { color: var(--no); background: var(--no-bg); }
-.pill.insufficient_evidence { color: var(--unk); background: var(--unk-bg); }
-.guide { display: flex; gap: 18px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin: 0 0 28px; box-shadow: var(--shadow); }
-.guide .mascot { width: 84px; height: 84px; flex: 0 0 auto; }
-.guide strong { display: block; margin-bottom: 4px; }
-.guide ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: .95rem; }
-.guide li { margin-bottom: 4px; }
-@media (max-width: 560px) { .guide { flex-direction: column; } }
-.empty { text-align: center; padding: 48px 20px; background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); }
-.empty strong { display: block; color: var(--fg); font-size: 1.1rem; margin-bottom: 6px; }
-.error { color: var(--no); }
-footer { max-width: 880px; margin: 0 auto; padding: 0 16px 32px; color: var(--muted); font-size: .85rem; }
-@media (max-width: 560px) {
-  .controls { grid-template-columns: 1fr; }
-  main { padding-top: 24px; }
-}
-</style>
+<link rel="stylesheet" href="/style.css?v=7">
 <script>
 // Apply a saved theme before the first paint, so a stored choice never flashes the other theme first.
 try { const t = localStorage.getItem("maskountability-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
@@ -102,39 +30,31 @@ try { const t = localStorage.getItem("maskountability-theme"); if (t === "light"
 <body>
 <header class="site">
   <div class="inner">
-    <a class="brand" href="index.html">Maskountability</a>
+    <a class="brand" href="index.html"><svg viewBox="0 0 28 32" aria-hidden="true"><path d="M14 2C6 2 1 4.500 1 13C1 23 7 30 14 30Z" fill="var(--card)" stroke="var(--fg)" stroke-width="2" stroke-linejoin="round"/><path d="M14 2C22 2 27 4.500 27 13C27 23 21 30 14 30Z" fill="var(--fg)" stroke="var(--fg)" stroke-width="2" stroke-linejoin="round"/><path d="M4.500 12Q7 9.500 9.500 12M6 19.500Q8.500 24 14 24" fill="none" stroke="var(--fg)" stroke-width="2" stroke-linecap="round"/><path d="M17.500 12.500l2.200 2.200 3.600-4.500" fill="none" stroke="var(--card)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>Maskountability</a>
     <nav aria-label="Main"><a href="index.html" aria-current="page">Published claims</a><a href="submit.html">Send a claim</a><a href="help.html">How to use this site</a></nav>
   </div>
 </header>
 <main>
-  <h1>Company claims, checked against the evidence</h1>
-  <p class="lede">Each entry is one specific public claim by a company, with the evidence we reviewed and the verdict. Verdicts describe the evidence, not the character of the company. Records are reviewed before they are published, and changes are logged.</p>
-  <aside class="guide" aria-label="How this site works">
-    <svg class="mascot" viewBox="0 0 96 96" role="img" aria-label="Theatre mask: the public face on one side, the checked record on the other">
-      <circle cx="48" cy="48" r="46" fill="var(--line)"/>
-      <!-- left half: the public face (polished, smiling) -->
-      <path d="M48 16 C34 16 22 22 22 40 C22 62 34 80 48 80 Z" fill="var(--card)" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M32 38 Q37 34 42 38" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M30 54 Q38 66 46 58" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M34 28 Q40 24 46 26" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" opacity=".5"/>
-      <!-- right half: the record (checked, neutral) -->
-      <path d="M48 16 C62 16 74 22 74 40 C74 62 62 80 48 80 Z" fill="var(--accent)" fill-opacity=".15" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M56 38 L60 42 L67 34" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <line x1="56" y1="56" x2="66" y2="56" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
-      <line x1="56" y1="63" x2="64" y2="63" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
-      <!-- centre seam -->
-      <line x1="48" y1="16" x2="48" y2="80" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 3"/>
-    </svg>
+  <div class="hero">
     <div>
-      <strong>How to read a record</strong>
-      <ol>
-        <li>Each post is archived, so the claim can't quietly change.</li>
-        <li>The evidence is listed, including what it can't prove.</li>
-        <li>A verdict says whether the evidence supports the claim. It doesn't judge the company's character.</li>
-        <li>Records are reviewed before they are published, and each change is logged.</li>
-      </ol>
+      <h1>Company claims, checked against the evidence</h1>
+      <p class="lede">Each entry is one specific public claim by a company, with the evidence we reviewed and the verdict. Verdicts describe the evidence, not the character of the company.</p>
+      <a class="button" href="submit.html">Send us a claim to check</a>
     </div>
-  </aside>
+    <figure class="example">
+      <div class="sheet">
+        <p class="quote">Based in Belgium and guiding trips here year-round.</p>
+        <ul class="evidence">
+          <li><span class="dir contradicts_claim">Contradicts</span><span>The registry lists a seat abroad since 2024.</span></li>
+          <li><span class="dir supports_claim">Supports</span><span>Two trips in Belgium in July.</span></li>
+        </ul>
+        <div class="verdict"><span class="pill stamp not_supported">Not supported</span></div>
+      </div>
+      <figcaption>An example of a record. The company and the claim are made up.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Published claims</h2>
   <div class="controls">
     <input id="q" type="search" placeholder="Search by company or claim" aria-label="Search">
     <select id="verdict" aria-label="Filter by verdict">
@@ -146,6 +66,16 @@ try { const t = localStorage.getItem("maskountability-theme"); if (t === "light"
   </div>
   <p class="count" id="count" aria-live="polite"></p>
   <div id="list" class="grid"></div>
+
+  <section aria-labelledby="read-title">
+    <h2 id="read-title">How to read a record</h2>
+    <ol class="steps">
+      <li><h3>The claim</h3><p>Each post is archived, so the claim can't quietly change.</p></li>
+      <li><h3>The evidence</h3><p>Every item is listed, including what it can't prove.</p></li>
+      <li><h3>The verdict</h3><p>It says whether the evidence supports the claim. It doesn't judge the company's character.</p></li>
+      <li><h3>The history</h3><p>Records are reviewed before they are published, and each change is logged.</p></li>
+    </ol>
+  </section>
 </main>
 <footer>Records are versioned. Corrections and withdrawals are shown in each record's history.</footer>
 <script>
@@ -192,7 +122,7 @@ function render() {
     list.append(el("article", { className: "case" }, [
       el("a", { href: "case.html?id=" + encodeURIComponent(c.id) }, [
         el("h2", { textContent: c.subject.name }),
-        el("p", { className: "claim", textContent: c.claim.text }),
+        el("p", { className: "claim quote", textContent: c.claim.text }),
         el("div", { className: "row" }, [
           el("span", { className: "pill " + c.verdict.result, textContent: LABELS[c.verdict.result] || c.verdict.result }),
           el("span", { textContent: "Decided " + c.verdict.decided })

@@ -4,6 +4,7 @@ wrangler.jsonc
 src
 schema.sql
 README.md
+CLAUDE.md
 
 node_modules
 tests

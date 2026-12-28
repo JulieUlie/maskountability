@@ -5,62 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claim record · Maskountability</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>
-:root {
-  color-scheme: light;
-  --bg: #e4e2d9; --fg: #1d1d1b; --muted: #5f5f58; --card: #f2f1ec; --line: #cbc9bf; --accent: #3b4a6b;
-  --ok: #2d6a3e; --ok-bg: #e7f2ea; --no: #9a2b2b; --no-bg: #f6e6e6; --unk: #6b5a14; --unk-bg: #f3efd9;
-  --radius: 12px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #262624; --fg: #ecebe6; --muted: #a3a29a; --card: #33332f; --line: #4d4d47; --accent: #9fb0d6;
-    --ok: #86cc96; --ok-bg: #1f2e23; --no: #e59494; --no-bg: #322222; --unk: #dcc87a; --unk-bg: #2f2b19;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #262624; --fg: #ecebe6; --muted: #a3a29a; --card: #33332f; --line: #4d4d47; --accent: #9fb0d6;
-  --ok: #86cc96; --ok-bg: #1f2e23; --no: #e59494; --no-bg: #322222; --unk: #dcc87a; --unk-bg: #2f2b19;
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-wrap: anywhere; }
-/* Same header on every page: brand left, the three pages right; it wraps under the brand on phones. */
-header.site { border-bottom: 1px solid var(--line); background: var(--card); }
-header.site .inner { max-width: 760px; margin: 0 auto; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 24px; }
-header.site .brand { font-weight: 700; letter-spacing: .02em; color: var(--fg); text-decoration: none; padding: 6px 0; display: inline-flex; align-items: center; min-height: 44px; }
-header.site nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
-header.site nav a { color: var(--accent); font-weight: 600; text-decoration: none; padding: 6px 0; display: inline-flex; align-items: center; min-height: 44px; }
-header.site a:hover { text-decoration: underline; }
-header.site nav a[aria-current="page"] { color: var(--fg); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
-.back { display: inline-block; margin: 0 0 16px; color: var(--accent); font-weight: 600; text-decoration: none; }
-.back:hover { text-decoration: underline; }
-main { max-width: 760px; margin: 0 auto; padding: 32px 16px 56px; }
-h1 { font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.2; margin: 0 0 6px; }
-h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 32px 0 10px; font-weight: 700; }
-.meta { color: var(--muted); font-size: .92rem; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
-.claim-text { font-size: 1.1rem; margin: 0 0 10px; }
-.verdict-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-.pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: .9rem; }
-.pill.supported { color: var(--ok); background: var(--ok-bg); }
-.pill.not_supported { color: var(--no); background: var(--no-bg); }
-.pill.insufficient_evidence { color: var(--unk); background: var(--unk-bg); }
-.dir { display: inline-block; font-size: .8rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-bottom: 6px; }
-.dir.supports_claim { color: var(--ok); background: var(--ok-bg); }
-.dir.contradicts_claim { color: var(--no); background: var(--no-bg); }
-.dir.neutral { color: var(--muted); background: var(--line); }
-ul.evidence { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-ul.evidence li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
-ul.evidence p { margin: 0 0 4px; }
-ul.history { list-style: none; padding: 0; margin: 0; }
-ul.history li { padding: 6px 0; border-bottom: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
-pre { white-space: pre-wrap; word-break: break-word; font: .82rem/1.5 ui-monospace, Consolas, monospace; color: var(--muted); margin: 10px 0 0; }
-.error { color: var(--no); }
-a.post { color: var(--accent); }
-footer { max-width: 760px; margin: 0 auto; padding: 0 16px 32px; color: var(--muted); font-size: .85rem; }
-</style>
+<link rel="stylesheet" href="/style.css?v=7">
 <script>
 // Apply a saved theme before the first paint, so a stored choice never flashes the other theme first.
 try { const t = localStorage.getItem("maskountability-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
@@ -69,13 +14,13 @@ try { const t = localStorage.getItem("maskountability-theme"); if (t === "light"
 <body>
 <header class="site">
   <div class="inner">
-    <a class="brand" href="index.html">Maskountability</a>
+    <a class="brand" href="index.html"><svg viewBox="0 0 28 32" aria-hidden="true"><path d="M14 2C6 2 1 4.500 1 13C1 23 7 30 14 30Z" fill="var(--card)" stroke="var(--fg)" stroke-width="2" stroke-linejoin="round"/><path d="M14 2C22 2 27 4.500 27 13C27 23 21 30 14 30Z" fill="var(--fg)" stroke="var(--fg)" stroke-width="2" stroke-linejoin="round"/><path d="M4.500 12Q7 9.500 9.500 12M6 19.500Q8.500 24 14 24" fill="none" stroke="var(--fg)" stroke-width="2" stroke-linecap="round"/><path d="M17.500 12.500l2.200 2.200 3.600-4.500" fill="none" stroke="var(--card)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>Maskountability</a>
     <nav aria-label="Main"><a href="index.html">Published claims</a><a href="submit.html">Send a claim</a><a href="help.html">How to use this site</a></nav>
   </div>
 </header>
 <main>
   <a class="back" href="index.html">← All published claims</a>
-  <div id="content"></div>
+  <div id="content" class="record"></div>
 </main>
 <footer>Records are versioned. Corrections and withdrawals are shown in each record's history.</footer>
 <script>
@@ -95,8 +40,8 @@ function webUrl(value) {
   try { const u = new URL(value); return u.protocol === "https:" || u.protocol === "http:" ? u.href : ""; } catch (e) { return ""; }
 }
 
-function section(title, nodes) {
-  return el("section", null, [el("h2", { textContent: title }), ...nodes]);
+function section(title, nodes, className) {
+  return el("section", { className: className || "" }, [el("h2", { textContent: title }), ...nodes]);
 }
 
 function render(c) {
@@ -109,8 +54,8 @@ function render(c) {
     el("h1", { textContent: c.subject.name }),
     el("p", { className: "meta", textContent: typeLabel.charAt(0).toUpperCase() + typeLabel.slice(1) + registry }),
 
-    section("The claim", [el("div", { className: "card" }, [
-      el("p", { className: "claim-text", textContent: c.claim.text }),
+    section("The claim", [el("p", { className: "quote", textContent: c.claim.text }),
+      el("span", { className: "pill stamp " + c.verdict.result, textContent: LABELS[c.verdict.result] || c.verdict.result }),
       el("p", { className: "meta" }, [
         webUrl(c.claim.source_url)
           ? el("a", { className: "post", href: webUrl(c.claim.source_url), textContent: "Original post", rel: "noopener" })
@@ -118,25 +63,25 @@ function render(c) {
         document.createTextNode(" · made " + c.period.claim_made + " · seen " + c.claim.date_seen)
       ]),
       el("pre", { textContent: "Archive: " + c.claim.archived_copy })
-    ])]),
+    ], "sheet"),
 
     section("Period covered by the evidence", [el("p", { textContent: c.period.evidence_covers.from + " to " + c.period.evidence_covers.to })]),
 
     section("Evidence", [el("ul", { className: "evidence" }, (c.evidence || []).map(e => el("li", null, [
       el("span", { className: "dir " + e.direction, textContent: DIRS[e.direction] || e.direction }),
-      el("p", { textContent: e.description }),
-      el("p", { className: "meta", textContent: "Method: " + e.method.replace(/_/g, " ") + (e.date ? " · " + e.date : "") }),
-      el("p", { className: "meta", textContent: "Source: " + e.source }),
-      e.notes ? el("p", { className: "meta", textContent: "Limits: " + e.notes }) : null
-    ].filter(Boolean))))]),
+      el("div", null, [
+        el("p", { textContent: e.description }),
+        el("p", { className: "meta", textContent: "Method: " + e.method.replace(/_/g, " ") + (e.date ? " · " + e.date : "") }),
+        el("p", { className: "meta", textContent: "Source: " + e.source }),
+        e.notes ? el("p", { className: "meta", textContent: "Limits: " + e.notes }) : null
+      ].filter(Boolean))
+    ])))]),
 
-    section("Verdict", [el("div", { className: "card" }, [
-      el("div", { className: "verdict-head" }, [
-        el("span", { className: "pill " + c.verdict.result, textContent: LABELS[c.verdict.result] || c.verdict.result })
-      ]),
+    section("Verdict", [
+      el("p", { className: "verdict-word " + c.verdict.result, textContent: LABELS[c.verdict.result] || c.verdict.result }),
       el("p", { textContent: c.verdict.reasoning }),
       el("p", { className: "meta", textContent: "Reviewer: " + c.verdict.reviewer + " · decided " + c.verdict.decided })
-    ])]),
+    ]),
 
     section("History", [el("ul", { className: "history" }, (c.log || []).map(l => el("li", { textContent: l.at + " · " + l.change })))])
   );

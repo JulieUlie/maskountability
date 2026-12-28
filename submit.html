@@ -5,71 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Send a claim · Maskountability</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>
-:root {
-  color-scheme: light;
-  --bg: #e4e2d9; --fg: #1d1d1b; --muted: #55554e; --card: #f2f1ec; --line: #cbc9bf; --accent: #3b4a6b;
-  --ok: #2d6a3e; --ok-bg: #e7f2ea; --no: #9a2b2b; --no-bg: #f6e6e6;
-  --radius: 14px; --shadow: 0 1px 2px rgba(0,0,0,.05), 0 6px 18px rgba(0,0,0,.05);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #262624; --fg: #ecebe6; --muted: #b5b4ab; --card: #33332f; --line: #4d4d47; --accent: #9fb0d6;
-    --ok: #86cc96; --ok-bg: #1f2e23; --no: #e59494; --no-bg: #322222; --shadow: none;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #262624; --fg: #ecebe6; --muted: #b5b4ab; --card: #33332f; --line: #4d4d47; --accent: #9fb0d6;
-  --ok: #86cc96; --ok-bg: #1f2e23; --no: #e59494; --no-bg: #322222; --shadow: none;
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-wrap: anywhere; }
-/* Same header on every page: brand left, the three pages right; it wraps under the brand on phones. */
-header.site { border-bottom: 1px solid var(--line); background: var(--card); }
-header.site .inner { max-width: 760px; margin: 0 auto; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 24px; }
-header.site .brand { font-weight: 700; letter-spacing: .02em; color: var(--fg); text-decoration: none; padding: 6px 0; display: inline-flex; align-items: center; min-height: 44px; }
-header.site nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
-header.site nav a { color: var(--accent); font-weight: 600; text-decoration: none; padding: 6px 0; display: inline-flex; align-items: center; min-height: 44px; }
-header.site a:hover { text-decoration: underline; }
-header.site nav a[aria-current="page"] { color: var(--fg); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
-main { max-width: 760px; margin: 0 auto; padding: clamp(24px, 5vw, 44px) 16px 64px; }
-h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.15; margin: 0 0 12px; }
-h2 { font-size: 1.15rem; margin: 0 0 10px; }
-p { margin: 0 0 14px; }
-.lede { color: var(--muted); font-size: 1.05rem; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(18px, 4vw, 28px); box-shadow: var(--shadow); margin-bottom: 20px; }
-.rules { color: var(--muted); padding-left: 20px; margin: 0; }
-.rules li { margin-bottom: 8px; }
-form { display: grid; gap: 20px; }
-label { display: grid; gap: 6px; font-weight: 600; }
-label small { font-weight: 400; color: var(--muted); }
-input, textarea {
-  font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line);
-  border-radius: 10px; padding: 12px 14px; width: 100%; min-width: 0; max-width: 100%;
-}
-textarea { min-height: 120px; resize: vertical; }
-input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-[aria-invalid="true"] { border-color: var(--no); }
-.check input[aria-invalid="true"] { outline: 2px solid var(--no); outline-offset: 2px; }
-.check { display: flex; gap: 12px; align-items: flex-start; font-weight: 400; }
-.check input { width: 22px; height: 22px; margin: 2px 0 0; flex: 0 0 auto; accent-color: var(--accent); }
-.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-button {
-  font: inherit; font-weight: 700; color: var(--card); background: var(--accent); border: 0; border-radius: 10px;
-  padding: 14px 22px; cursor: pointer; min-height: 48px; width: 100%;
-}
-button:disabled { opacity: .6; cursor: progress; }
-button:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
-#status { min-height: 1.6em; font-weight: 600; margin: 0; }
-#status.ok { color: var(--ok); }
-#status.err { color: var(--no); }
-.links a { color: var(--accent); font-weight: 600; }
-footer { max-width: 760px; margin: 0 auto; padding: 0 16px 32px; color: var(--muted); font-size: .9rem; }
-@media (min-width: 560px) { button { width: auto; } }
-</style>
+<link rel="stylesheet" href="/style.css?v=7">
 <script>
 // Apply a saved theme before the first paint, so a stored choice never flashes the other theme first.
 try { const t = localStorage.getItem("maskountability-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
@@ -78,7 +14,7 @@ try { const t = localStorage.getItem("maskountability-theme"); if (t === "light"
 <body>
 <header class="site">
   <div class="inner">
-    <a class="brand" href="index.html">Maskountability</a>
+    <a class="brand" href="index.html"><svg viewBox="0 0 28 32" aria-hidden="true"><path d="M14 2C6 2 1 4.500 1 13C1 23 7 30 14 30Z" fill="var(--card)" stroke="var(--fg)" stroke-width="2" stroke-linejoin="round"/><path d="M14 2C22 2 27 4.500 27 13C27 23 21 30 14 30Z" fill="var(--fg)" stroke="var(--fg)" stroke-width="2" stroke-linejoin="round"/><path d="M4.500 12Q7 9.500 9.500 12M6 19.500Q8.500 24 14 24" fill="none" stroke="var(--fg)" stroke-width="2" stroke-linecap="round"/><path d="M17.500 12.500l2.200 2.200 3.600-4.500" fill="none" stroke="var(--card)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>Maskountability</a>
     <nav aria-label="Main"><a href="index.html">Published claims</a><a href="submit.html" aria-current="page">Send a claim</a><a href="help.html">How to use this site</a></nav>
   </div>
 </header>
@@ -87,7 +23,8 @@ try { const t = localStorage.getItem("maskountability-theme"); if (t === "light"
   <h1>Send a claim</h1>
   <p class="lede">Tell us about a specific public claim a company has made, and the evidence you have for or against it. Every submission is read by a person before anything is published. Submissions are not published automatically.</p>
 
-  <section class="card" aria-labelledby="rules-title">
+  <div class="send">
+  <section class="before" aria-labelledby="rules-title">
     <h2 id="rules-title">Before you send</h2>
     <ul class="rules">
       <li><strong>Companies and brands only.</strong> Don't send claims about private individuals, and remove personal details such as home addresses, phone numbers, or family information from your evidence.</li>
@@ -97,7 +34,7 @@ try { const t = localStorage.getItem("maskountability-theme"); if (t === "light"
     </ul>
   </section>
 
-  <form id="claim-form" class="card" novalidate>
+  <form id="claim-form" class="sheet" novalidate>
     <label>
       Company or brand name
       <input name="company" required maxlength="120" autocomplete="organization" placeholder="e.g. Northwind Outdoor Supplies">
@@ -133,11 +70,12 @@ try { const t = localStorage.getItem("maskountability-theme"); if (t === "light"
     </div>
     <p id="status" role="status" aria-live="polite"></p>
   </form>
+  </div>
 
-  <section class="card links" aria-labelledby="other-title">
+  <section class="prose" aria-labelledby="other-title">
     <h2 id="other-title">Other places to report</h2>
     <p>Some issues belong with an official body. You can report them directly:</p>
-    <ul class="rules">
+    <ul>
       <li>Misleading advertising, including undisclosed influencer posts: <a href="https://www.jep.be/" rel="noopener">Jury voor Ethische Praktijken inzake Reclame (JEP)</a></li>
       <li>Other consumer and business practices: <a href="https://economie.fgov.be/" rel="noopener">FOD Economie</a></li>
       <li>Company registration details: <a href="https://kbopub.economie.fgov.be/kbopub/zoeknummerform.html" rel="noopener">KBO public search</a></li>

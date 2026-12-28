@@ -15,6 +15,7 @@ Company claims, tested against the evidence. Each entry is one specific public c
 
 ```
 index.html, case.html, submit.html, help.html   Static pages
+style.css              Shared by all pages: the paper, quote and stamp look
 cases/                 Published cases as JSON (cases/index.json is the index)
 src/worker.js          Cloudflare Worker: submit endpoint, serves the static files
 schema.sql             D1 table for submissions
@@ -46,6 +47,15 @@ Playwright tests in TypeScript: `npm install`, then `npm test`. Playwright wipes
 - `tests/ui/`: the register with fictional cases (search, verdict filter, drafts never shown, text never run as HTML), a case page, the submit form (success, server reasons, offline), the theme key, and axe scans of every page.
 
 73 tests, with axe scans of every page in light and dark mode. In v4 they found that the grey secondary text on the home and case pages had a contrast of 4.19:1, under the 4.5:1 of WCAG AA; fixed, and the axe scans now guard it.
+
+## What changed in v7 (29 Dec 2026): paper, quote and stamp
+
+All four pages now look like the share banner: the claim as a quote on a sheet of paper, the verdict as a stamp.
+
+- **The home page shows what a record is.** It opens with a made-up example, labelled as such: a claim, the evidence for and against it, and the verdict. While nothing is published yet, that is more useful than an empty list.
+- **A record leads with the claim and its verdict.** The evidence follows in rows that show at a glance which way each item points.
+- **One stylesheet.** The four pages each had their own copy of the styles; they now share `style.css`.
+- **No third-party fonts.** The pages use fonts that are already on the device, so reading the site contacts no other server.
 
 ## What changed in v6 (30 Nov 2026): mobile polish
 
