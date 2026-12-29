@@ -22,13 +22,15 @@ No build step. Deploy: `npx wrangler deploy` (only when asked; also update the p
 
 - **Static pages, vanilla JS inline** (no framework, no bundler): `index.html` (register, search + verdict filter), `case.html?id=<slug>` (one case), `submit.html` (suggest a claim), `help.html`.
 - **`style.css`** is shared by all four pages (paper sheet, quote, stamp, after the share banner); bump its `?v=` in the pages on a change. Device fonts only (Georgia + system sans), so reading the site contacts no third party.
+- **`404.html`** (status 404 through `not_found_handling`) uses `style.css` and root-relative links; **`_headers`** and **`apple-touch-icon.png`** (rendered from `favicon.svg`) sit in the same folder. Each page has its own canonical, description, og tags and two `theme-color` tags; the inline theme script sets both when a visitor picks a theme. `case.html` adds the id to its canonical.
+- No link to the maker's other apps and no name on this site, on purpose.
 - **Cases are JSON files** in `cases/`: `cases/index.json` is an array of ids; each case is `cases/<id>.json` with `subject{name,type}`, `claim{text,...}`, evidence, history, `verdict{result,reasoning,reviewer,decided}`. Verdict results: `supported`, `not_supported`, `insufficient_evidence`. Currently the index is empty (`[]`) — the empty state is a tested feature.
 - **`src/worker.js`**: only `/api/submit` (POST JSON, ≤20 KB) is handled; everything else goes to `env.ASSETS`. Validates/cleans fields, honeypot field `website` (filled → fake 201, nothing stored), 422 responses carry `field` so the form can focus it. Inserts into D1 `submissions` with status `new`. Submissions are never published automatically.
 - **`wrangler.jsonc`**: assets directory is the whole app folder (`./`); `.assetsignore` keeps src, tests, schema, config, node_modules etc. from being served — when adding non-public files, add them there (a test checks these paths are not served).
 
 ## Tests
 
-**Last run: 29 Dec 2026, v7 — 73/73 passed in ~12 s** (`npx playwright test --reporter=dot --workers=4`). If `npx` is not found, prepend `C:\Program Files\nodejs` to `PATH`.
+**Last run: 29 Dec 2026, v7 — 93/93 passed** (`npx playwright test --reporter=line --workers=3`). If `npx` is not found, prepend `C:\Program Files\nodejs` to `PATH`.
 
 - Playwright TS in `tests/api` and `tests/ui`; `tests/support/db.ts` reads the local D1 SQLite file **read-only** via `node:sqlite` to assert what was stored (don't run a second `wrangler d1 execute` during tests — it disturbs the server).
 - `webServer` wipes `.wrangler/test-state`, creates the table, starts `wrangler dev --persist-to` it on port 8793 (`reuseExistingServer: false`, so stop any `npm run dev` first).

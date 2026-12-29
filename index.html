@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Published claims · Maskountability</title>
+<link rel="canonical" href="https://maskountability.julietous.workers.dev/">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e6e2d8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1f1e1c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="Each entry is one specific public claim by a company, with the evidence reviewed and the verdict.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Maskountability">
@@ -21,10 +25,10 @@
 <meta name="twitter:title" content="Company claims, checked against the evidence">
 <meta name="twitter:description" content="Each entry is one specific public claim by a company, with the evidence reviewed and the verdict.">
 <meta name="twitter:image" content="https://maskountability.julietous.workers.dev/og-20261226b.jpg">
-<link rel="stylesheet" href="/style.css?v=7">
+<link rel="stylesheet" href="/style.css?v=8">
 <script>
 // Apply a saved theme before the first paint, so a stored choice never flashes the other theme first.
-try { const t = localStorage.getItem("maskountability-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+try { const t = localStorage.getItem("maskountability-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = t === "dark" ? "#1f1e1c" : "#e6e2d8"; }); } } catch (e) {}
 </script>
 </head>
 <body>
@@ -66,6 +70,7 @@ try { const t = localStorage.getItem("maskountability-theme"); if (t === "light"
   </div>
   <p class="count" id="count" aria-live="polite"></p>
   <div id="list" class="grid"></div>
+  <noscript><p class="empty">The list of claims needs JavaScript.</p></noscript>
 
   <section aria-labelledby="read-title">
     <h2 id="read-title">How to read a record</h2>
@@ -152,7 +157,10 @@ function currentTheme() {
   if (set) return set;
   return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
-function applyTheme(t) { document.documentElement.setAttribute("data-theme", t); }
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = t === "dark" ? "#1f1e1c" : "#e6e2d8"; });
+}
 document.addEventListener("keydown", e => {
   // e.key can be missing (Chrome autofill sends keydown events without one)
   if (String(e.key || "").toLowerCase() !== "l" || e.ctrlKey || e.metaKey || e.altKey) return;

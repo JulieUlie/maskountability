@@ -15,6 +15,8 @@ Company claims, tested against the evidence. Each entry is one specific public c
 
 ```
 index.html, case.html, submit.html, help.html   Static pages
+404.html               Page for unknown addresses
+_headers               Response headers for the static files
 style.css              Shared by all pages: the paper, quote and stamp look
 cases/                 Published cases as JSON (cases/index.json is the index)
 src/worker.js          Cloudflare Worker: submit endpoint, serves the static files
@@ -44,9 +46,9 @@ GitHub Actions (`.github/workflows/tests.yml`) runs the whole suite on every pus
 Playwright tests in TypeScript: `npm install`, then `npm test`. Playwright wipes a local state folder, creates the table from `schema.sql` in a local D1 and starts `wrangler dev`, so the tests never touch the real review queue. What got stored is checked by reading the local SQLite file read-only.
 
 - `tests/api/`: the submit endpoint. What is stored (status "new", trimmed, control characters stripped, long fields cut), the 422 rules, the honeypot (looks accepted, stores nothing), malformed requests (405, 415, 400, 413), and that private files (`schema.sql`, `src/`, the tests) are never served.
-- `tests/ui/`: the register with fictional cases (search, verdict filter, drafts never shown, text never run as HTML), a case page, the submit form (success, server reasons, offline), the theme key, and axe scans of every page.
+- `tests/ui/`: the register with fictional cases (search, verdict filter, drafts never shown, text never run as HTML), a case page, the submit form (success, server reasons, offline), the theme key, the head tags, the 404 page, and axe scans of every page (best practices included).
 
-73 tests, with axe scans of every page in light and dark mode. In v4 they found that the grey secondary text on the home and case pages had a contrast of 4.19:1, under the 4.5:1 of WCAG AA; fixed, and the axe scans now guard it.
+93 tests, with axe scans of every page in light and dark mode. In v4 they found that the grey secondary text on the home and case pages had a contrast of 4.19:1, under the 4.5:1 of WCAG AA; fixed, and the axe scans now guard it.
 
 ## What changed in v7 (29 Dec 2026): paper, quote and stamp
 
@@ -56,6 +58,8 @@ All four pages now look like the share banner: the claim as a quote on a sheet o
 - **A record leads with the claim and its verdict.** The evidence follows in rows that show at a glance which way each item points.
 - **One stylesheet.** The four pages each had their own copy of the styles; they now share `style.css`.
 - **No third-party fonts.** The pages use fonts that are already on the device, so reading the site contacts no other server.
+
+Also on 29 Dec, with the look unchanged: an own 404 page (the claim "There is a page at this address", stamped Not supported), a description and share picture on every page instead of only the first, a home-screen icon, a browser bar in the colour of the theme, and a message where a page needs JavaScript.
 
 ## What changed in v6 (30 Nov 2026): mobile polish
 

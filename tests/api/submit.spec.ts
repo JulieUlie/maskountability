@@ -118,7 +118,7 @@ test.describe('Malformed requests', () => {
 
 test.describe('What the site does not publish', () => {
   // The whole folder is the website; .assetsignore keeps the private parts out. Guard it.
-  for (const path of ['/schema.sql', '/src/worker.js', '/wrangler.jsonc', '/README.md', '/package.json', '/playwright.config.ts', '/tests/api/submit.spec.ts', '/.gitignore']) {
+  for (const path of ['/schema.sql', '/src/worker.js', '/wrangler.jsonc', '/README.md', '/package.json', '/playwright.config.ts', '/tests/api/submit.spec.ts', '/.gitignore', '/.assetsignore', '/_headers', '/CLAUDE.md']) {
     test(`${path} is not served`, async ({ request }) => {
       const res = await request.get(path);
       expect(res.status()).toBe(404);
