@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maskountability.julietous.workers.dev/sitemap.xml

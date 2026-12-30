@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Published claims · Maskountability</title>
+<title>Maskountability: company claims checked against the evidence</title>
 <link rel="canonical" href="https://maskountability.julietous.workers.dev/">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e6e2d8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1f1e1c">
@@ -29,6 +29,19 @@
 <script>
 // Apply a saved theme before the first paint, so a stored choice never flashes the other theme first.
 try { const t = localStorage.getItem("maskountability-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = t === "dark" ? "#1f1e1c" : "#e6e2d8"; }); } } catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "Maskountability",
+      "url": "https://maskountability.julietous.workers.dev/",
+      "inLanguage": "en"
+    }
+  ]
+}
 </script>
 </head>
 <body>
