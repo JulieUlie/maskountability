@@ -4,6 +4,15 @@ Public register of company claims tested against evidence. Live: https://maskoun
 
 **Current version: v7** (paper, quote and stamp redesign, 29 Dec 2026; latest zip `Versions/maskountability/maskountability-v7-paper-and-stamp.zip`, v6 loose, v1–v5 in `maskountability-v1-v5.7z`). The version lives in the zip name and the portal entry (`apps/portal/site/apps.json`), not in the code; bump this line on each new zip.
 
+## Purpose and customer needs
+
+Draft of 30 Dec 2026, inferred from the docs; not yet confirmed by the owner or tested with users. A change should serve the goal or a need below. If it does not, say so before building it. If it touches "Not for", ask first.
+
+- **Goal:** let anyone check whether a company's public claim holds up, with the evidence shown.
+- **Customer:** critical consumers; second, journalists and people with evidence to share.
+- **Needs:** the exact claim; evidence for and against; a careful verdict; visible corrections.
+- **Not for:** judging character or intent, private people, or automatic publishing. The site carries no maker's name on purpose; keep it that way.
+
 ## Commands (run from this folder)
 
 ```powershell
